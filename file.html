@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>سایت  فروشگاه  تست </title>
+  <style>
+    :root{--bg:#f7f7fb;--card:#ffffff;--text:#111827;--accent:#2563eb}
+    [data-theme="dark"]{--bg:#0b1220;--card:#071226;--text:#e6eef8;--accent:#60a5fa}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial; background:var(--bg); color:var(--text); line-height:1.6}
+    .container{max-width:980px;margin:28px auto;padding:0 18px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{font-weight:700;font-size:20px}
+    nav{display:flex;gap:12px}
+    a{color:var(--text);text-decoration:none}
+    .btn{background:var(--accent);color:white;padding:8px 12px;border-radius:8px;text-decoration:none;display:inline-block}
+    .hero{display:flex;gap:20px;align-items:center;margin-top:26px}
+    .card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+    footer{margin:34px 0;text-align:center;color:gray}
+    form{display:grid;gap:8px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid #d1d5db;background:transparent;color:var(--text)}
+    .small{font-size:13px;color:#6b7280}
+    /* mobile */
+    @media (max-width:700px){.hero{flex-direction:column-reverse;text-align:center}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+
+      <div class="brand">نام سایت</div>
+      <nav aria-label="منو">
+        <a href="#about">درباره</a>
+        <a href="#features">ویژگی‌ها</a>
+        <a href="#contact">تماس</a>
+      </nav>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button id="themeToggle" class="btn">تاریک/روشن</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div style="flex:1">
+ 
+          <p style="margin-top:12px"><a class="btn" href="#contact">شروع کنید</a></p>
+        </div>
+        <div style="width:240px">
+          <div class="card">
+            <strong>ویژگی‌ها</strong>
+            <ul style="padding-left:18px;margin:8px 0">
+              <li>سازگار با موبایل</li>
+              <li>تم روشن/تاریک</li>
+              <li>فرم تماس ساده</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" style="margin-top:24px">
+        <h2 style="margin-bottom:8px">ویژگی‌ها</h2>
+        <div class="grid">
+          <div class="card">
+            <h3 style="margin:0 0 6px">طراحی واکنش‌گرا</h3>
+            <p class="small">با تغییر اندازه صفحه، محتوا مرتب می‌شود.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 6px">قابل سفارشی‌سازی</h3>
+            <p class="small">کد ساده و واضح — هر بخش را می‌توانید تغییر دهید.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 6px">فرم تماس</h3>
+            <p class="small">فرم پایین صفحه به شما اجازه می‌دهد پیام از بازدیدکننده جمع شود (با JS نمونه).</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:22px">
+        <h2 style="margin-bottom:8px">تماس</h2>
+        <div class="card">
+          <form id="contactForm">
+            <label>نام</label>
+            <input type="text" id="name" placeholder="مثال: علی" required />
+            <label>ایمیل</label>
+            <input type="email" id="email" placeholder="name@example.com" required />
+            <label>پیام</label>
+            <textarea id="message" rows="4" placeholder="چیزی بنویسید..." required></textarea>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+              <button type="submit" class="btn">ارسال</button>
+              <div id="status" class="small"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © همه حقوق محفوظ است — 2025
+    </footer>
+  </div>
+
+  <script>
+    // تم تاریک/روشن
+    const themeBtn = document.getElementById('themeToggle');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if(localStorage.getItem('theme')==='dark' || (!localStorage.getItem('theme') && prefersDark)){
+      document.documentElement.setAttribute('data-theme','dark')
+    }
+    themeBtn.addEventListener('click',()=>{
+      const cur = document.documentElement.getAttribute('data-theme');
+      if(cur==='dark'){ document.documentElement.removeAttribute('data-theme'); localStorage.setItem('theme','light') }
+      else { document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('theme','dark') }
+    })
+
+    // فرم تماس (نمونه، فقط نشان می‌دهد داده‌ها خوانده می‌شوند)
+    document.getElementById('contactForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('status');
+      if(!name||!email||!message){ status.textContent='لطفاً همه فیلدها را پر کنید.'; return }
+      status.textContent = 'در حال ارسال...';
+      // نمونه: اینجا معمولاً به سرور POST می‌کنید. برای دمو فقط تایید می‌کنیم.
+      setTimeout(()=>{ status.textContent = 'پیام شما دریافت شد — متشکریم!'; this.reset() },700)
+    })
+  </script>
